@@ -244,7 +244,7 @@ export default function Home() {
   const heroTitleTrack = useTransform(heroScroll, [0, 0.8], ["-0.055em", "0.015em"]);
 
   return (
-    <>
+    <div className="home-page">
       {/* Hero */}
       <section ref={heroRef} className="hero">
         <motion.div className="hero-media" style={{ y: heroImgY, scale: heroImgScale }}>
@@ -583,6 +583,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

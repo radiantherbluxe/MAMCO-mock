@@ -2209,6 +2209,43 @@ main {
   }
 }
 
+@media (max-width: 768px) {
+  .home-page .hero-title-wrap {
+    font-size: clamp(38px, 10.5vw, 56px);
+  }
+  .home-page .statement {
+    font-size: clamp(24px, 6.2vw, 32px);
+  }
+  .home-page .spec dl > div,
+  .home-page .plain li,
+  .home-page .check li,
+  .home-page .offer-p,
+  .home-page .row-blurb,
+  .home-page .acc-a,
+  .home-page .trust-note,
+  .home-page .stat-l {
+    font-size: 16.5px;
+    line-height: 1.55;
+  }
+  .home-page .founder-lead {
+    font-size: 19px;
+    line-height: 1.48;
+  }
+  .home-page .founder-muted {
+    font-size: 17px;
+    line-height: 1.55;
+  }
+  .home-page .mep-title span:last-child {
+    font-size: 18px;
+  }
+  .home-page .acc-t {
+    font-size: 19px;
+  }
+  .home-page .mono {
+    font-size: 13.5px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *:before,
