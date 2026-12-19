@@ -165,8 +165,8 @@ function WhatWeDoRows() {
 
       items.forEach((el, idx) => {
         const rect = el.getBoundingClientRect();
-        // Only activate when the row is actually near the center band of the viewport
-        if (rect.bottom > window.innerHeight * 0.18 && rect.top < window.innerHeight * 0.82) {
+        // Activate when the row enters the center band of the viewport; revert outside it
+        if (rect.bottom > window.innerHeight * 0.22 && rect.top < window.innerHeight * 0.78) {
           const elCenter = rect.top + rect.height / 2;
           const dist = Math.abs(elCenter - vpCenter);
           if (dist < bestDist) {
@@ -179,11 +179,16 @@ function WhatWeDoRows() {
       setCenterIdx(bestIdx);
     };
 
+    const onScroll = () => {
+      setTouchIdx(null);
+      updateCenter();
+    };
+
     updateCenter();
-    window.addEventListener("scroll", updateCenter, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", updateCenter, { passive: true });
     return () => {
-      window.removeEventListener("scroll", updateCenter);
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", updateCenter);
     };
   }, []);

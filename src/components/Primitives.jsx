@@ -135,7 +135,7 @@ export function ScrollStatement({ text }) {
 }
 
 function ScrollWord({ word, progress, range }) {
-  const color = useTransform(progress, range, ["#6b6b69", "#0c0c0c"]);
+  const color = useTransform(progress, range, ["#8FA39D", "#001914"]);
   return (
     <motion.span className="sw" style={{ color }}>
       {word}{" "}
